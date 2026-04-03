@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to BlueForce Recruit</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="landing-container">
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>BlueForce Recruit</span>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="#about" class="nav-link" onclick="closeMobileMenu()">About</a>
+                    <a href="#requirements" class="nav-link" onclick="closeMobileMenu()">Requirements</a>
+                    <a href="#contact" class="nav-link" onclick="closeMobileMenu()">Contact</a>
+                    <button class="btn-primary" onclick="showAuthModal(); closeMobileMenu();">
+                        <i class="fas fa-sign-in-alt"></i> Login / Register
+                    </button>
+                </div>
+            </nav>
+            
+            <div class="hero-content">
+                <h1>Join the Force. Serve Your Community.</h1>
+                <p>Apply for a career in law enforcement and make a difference in your community. Our streamlined recruitment process makes it easy to start your journey.</p>
+                <div class="hero-buttons">
+                    <button class="btn-hero-primary" onclick="showAuthModal('register')">
+                        <i class="fas fa-user-plus"></i> Apply Now
+                    </button>
+                    <button class="btn-hero-secondary" onclick="showAuthModal('login')">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Features Section -->
+        <section class="features-section" id="about">
+            <div class="container">
+                <h2>Why Choose Our Recruitment System?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                        <h3>Easy Application</h3>
+                        <p>Submit your application online with our user-friendly interface. Upload documents securely and track your progress.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Transparent Process</h3>
+                        <p>Track your application status in real-time. Get notified at every step of the recruitment process.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Direct Communication</h3>
+                        <p>Receive messages and updates directly from recruitment officers. Stay informed throughout the process.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure & Reliable</h3>
+                        <p>Your personal information and documents are protected with industry-standard security measures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requirements Section -->
+        <section class="requirements-section" id="requirements">
+            <div class="container">
+                <h2>Application Requirements</h2>
+                <div class="requirements-grid">
+                    <div class="requirement-item">
+                        <i class="fas fa-id-card"></i>
+                        <h4>Valid Identification</h4>
+                        <p>National Registration Card (NRC) or valid passport</p>
+                    </div>
+                    <div class="requirement-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Educational Qualifications</h4>
+                        <p>Minimum Grade 12 certificate or equivalent</p>
+                    </div>
+                    <div class="requirement-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <h4>Physical Fitness</h4>
+                        <p>Meet physical and medical fitness standards</p>
+                    </div>
+                    <div class="requirement-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h4>Age Requirement</h4>
+                        <p>Between 18-30 years of age</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Contact Information</h4>
+                        <p><i class="fas fa-phone"></i> +260 XXX XXX XXX</p>
+                        <p><i class="fas fa-envelope"></i> recruitment@police.gov.zm</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Police Headquarters, Lusaka</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <a href="#about">About</a>
+                        <a href="#requirements">Requirements</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 BlueForce Recruit. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <p>Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form">
+                <h2><i class="fas fa-user-plus"></i> Register</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regFullName">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" id="regFullName" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="regNRC">
+                                <i class="fas fa-id-card"></i> NRC Number
+                            </label>
+                            <input type="text" id="regNRC" required placeholder="Enter your NRC number">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regEmail">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="regEmail" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPhone">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <input type="tel" id="regPhone" required placeholder="Enter your phone number">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regAddress">
+                            <i class="fas fa-home"></i> Residential Address
+                        </label>
+                        <textarea id="regAddress" required placeholder="Enter your residential address" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regPassword">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="regPassword" required placeholder="Create a password" oninput="checkPasswordStrength(this.value)">
+                            <div id="passwordStrength" style="margin-top: 0.5rem; font-size: 0.875rem;"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="regConfirmPassword">
+                                <i class="fas fa-lock"></i> Confirm Password
+                            </label>
+                            <input type="password" id="regConfirmPassword" required placeholder="Confirm your password">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-success">
+                        <i class="fas fa-user-check"></i> Register
+                    </button>
+                </form>
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="/static/script-integrated.js"></script>
+</body>
+</html>

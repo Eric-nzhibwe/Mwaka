@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Dashboard - BlueForce Recruit</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/dashboard-improvements.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt"></i>
+                <span>BlueForce Recruit</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#application" class="nav-item" onclick="showSection('application')">
+                    <i class="fas fa-file-alt"></i> My Application
+                </a>
+                <a href="#documents" class="nav-item" onclick="showSection('documents')">
+                    <i class="fas fa-folder-open"></i> Documents
+                </a>
+                <a href="#status" class="nav-item" onclick="showSection('status')">
+                    <i class="fas fa-chart-line"></i> Application Status
+                </a>
+                <a href="#messages" class="nav-item" onclick="showSection('messages')">
+                    <i class="fas fa-comments"></i> Messages
+                    <span class="badge" id="messagesBadge">0</span>
+                </a>
+                <a href="#profile" class="nav-item" onclick="showSection('profile')">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1 id="sectionTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">0</span>
+                    </div>
+                    <div class="user-info">
+                        <span id="userName">Loading...</span>
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card application-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="applicationStatus">Not Started</h3>
+                            <p>Application Status</p>
+                        </div>
+                    </div>
+                    <div class="stat-card documents-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="documentsCount">0/4</h3>
+                            <p>Documents Uploaded</p>
+                        </div>
+                    </div>
+                    <div class="stat-card messages-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="unreadMessages">0</h3>
+                            <p>Unread Messages</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-widgets">
+                    <div class="widget">
+                        <h3><i class="fas fa-tasks"></i> Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="showSection('application')">
+                                <i class="fas fa-edit"></i> Complete Application
+                            </button>
+                            <button class="action-btn" onclick="showSection('documents')">
+                                <i class="fas fa-upload"></i> Upload Documents
+                            </button>
+                            <button class="action-btn" onclick="showSection('status')">
+                                <i class="fas fa-eye"></i> Check Status
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="widget">
+                        <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                        <div id="recentActivity" class="activity-list">
+                            <!-- Activity items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Application Section -->
+            <section id="applicationSection" class="content-section">
+                <div class="application-form-container">
+                    <h2><i class="fas fa-file-alt"></i> Police Officer Application Form</h2>
+                    <form id="applicationForm" onsubmit="submitApplication(event)">
+                        <div class="form-section">
+                            <h3>Personal Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appFullName">
+                                        <i class="fas fa-user"></i> Full Name
+                                    </label>
+                                    <input type="text" id="appFullName" required readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appNRC">
+                                        <i class="fas fa-id-card"></i> NRC Number
+                                    </label>
+                                    <input type="text" id="appNRC" required readonly>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appDateOfBirth">
+                                        <i class="fas fa-calendar"></i> Date of Birth
+                                    </label>
+                                    <input type="date" id="appDateOfBirth" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appGender">
+                                        <i class="fas fa-venus-mars"></i> Gender
+                                    </label>
+                                    <select id="appGender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Contact Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appEmail">
+                                        <i class="fas fa-envelope"></i> Email Address
+                                    </label>
+                                    <input type="email" id="appEmail" required readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appPhone">
+                                        <i class="fas fa-phone"></i> Phone Number
+                                    </label>
+                                    <input type="tel" id="appPhone" required readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="appAddress">
+                                    <i class="fas fa-home"></i> Residential Address
+                                </label>
+                                <textarea id="appAddress" required readonly rows="3"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Educational Background</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appEducationLevel">
+                                        <i class="fas fa-graduation-cap"></i> Highest Education Level
+                                    </label>
+                                    <select id="appEducationLevel" required>
+                                        <option value="">Select Education Level</option>
+                                        <option value="grade12">Grade 12</option>
+                                        <option value="diploma">Diploma</option>
+                                        <option value="degree">Bachelor's Degree</option>
+                                        <option value="masters">Master's Degree</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="appInstitution">
+                                        <i class="fas fa-school"></i> Institution Name
+                                    </label>
+                                    <input type="text" id="appInstitution" required placeholder="Name of school/university">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="appGraduationYear">
+                                        <i class="fas fa-calendar-alt"></i> Year of Graduation
+                                    </label>
+                                    <input type="number" id="appGraduationYear" required min="1990" max="2026">
+                                </div>
+                                <div class="form-group">
+                                    <label for="appGrade">
+                                        <i class="fas fa-star"></i> Grade/GPA
+                                    </label>
+                                    <input type="text" id="appGrade" placeholder="e.g., A, B+, 3.5 GPA">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Position Applied For</h3>
+                            <div class="form-group">
+                                <label for="appPosition">
+                                    <i class="fas fa-briefcase"></i> Position
+                                </label>
+                                <select id="appPosition" required>
+                                    <option value="">Select Position</option>
+                                    <option value="police-constable">Police Constable</option>
+                                    <option value="detective">Detective</option>
+                                    <option value="traffic-officer">Traffic Officer</option>
+                                    <option value="special-unit">Special Unit Officer</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="saveDraft()">
+                                <i class="fas fa-save"></i> Save Draft
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-paper-plane"></i> Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Documents Section -->
+            <section id="documentsSection" class="content-section">
+                <div class="documents-container">
+                    <h2><i class="fas fa-folder-open"></i> Required Documents</h2>
+                    <div class="documents-grid">
+                        <div class="document-card" id="nrcCard">
+                            <div class="document-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <h3>National Registration Card</h3>
+                            <p>Upload a clear copy of your NRC (front and back)</p>
+                            <div class="document-upload">
+                                <input type="file" id="nrcUpload" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadDocument('nrc', this)">
+                                <label for="nrcUpload" class="upload-btn">
+                                    <i class="fas fa-upload"></i> Upload NRC
+                                </label>
+                            </div>
+                            <div class="document-status" id="nrcStatus">
+                                <span class="status-pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="document-card" id="certificateCard">
+                            <div class="document-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Educational Certificates</h3>
+                            <p>Upload your highest educational qualification certificate</p>
+                            <div class="document-upload">
+                                <input type="file" id="certificateUpload" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadDocument('certificate', this)">
+                                <label for="certificateUpload" class="upload-btn">
+                                    <i class="fas fa-upload"></i> Upload Certificate
+                                </label>
+                            </div>
+                            <div class="document-status" id="certificateStatus">
+                                <span class="status-pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="document-card" id="photoCard">
+                            <div class="document-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <h3>Passport Photo</h3>
+                            <p>Upload a recent passport-size photograph</p>
+                            <div class="document-upload">
+                                <input type="file" id="photoUpload" accept=".jpg,.jpeg,.png" onchange="uploadDocument('photo', this)">
+                                <label for="photoUpload" class="upload-btn">
+                                    <i class="fas fa-upload"></i> Upload Photo
+                                </label>
+                            </div>
+                            <div class="document-status" id="photoStatus">
+                                <span class="status-pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="document-card" id="medicalCard">
+                            <div class="document-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Medical Certificate</h3>
+                            <p>Upload medical fitness certificate (if available)</p>
+                            <div class="document-upload">
+                                <input type="file" id="medicalUpload" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadDocument('medical', this)">
+                                <label for="medicalUpload" class="upload-btn">
+                                    <i class="fas fa-upload"></i> Upload Medical
+                                </label>
+                            </div>
+                            <div class="document-status" id="medicalStatus">
+                                <span class="status-optional">Optional</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status Section -->
+            <section id="statusSection" class="content-section">
+                <div class="status-container">
+                    <h2><i class="fas fa-chart-line"></i> Application Status</h2>
+                    <div class="status-timeline" id="statusTimeline">
+                        <!-- Timeline will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messagesSection" class="content-section">
+                <div class="messages-container">
+                    <h2><i class="fas fa-comments"></i> Messages</h2>
+                    <div class="messages-list" id="messagesList">
+                        <!-- Messages will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profileSection" class="content-section">
+                <div class="profile-container">
+                    <h2><i class="fas fa-user"></i> Profile Information</h2>
+                    <form id="profileForm" onsubmit="updateProfile(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileFullName">
+                                    <i class="fas fa-user"></i> Full Name
+                                </label>
+                                <input type="text" id="profileFullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileNRC">
+                                    <i class="fas fa-id-card"></i> NRC Number
+                                </label>
+                                <input type="text" id="profileNRC" required readonly>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileEmail">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label>
+                                <input type="email" id="profileEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profilePhone">
+                                    <i class="fas fa-phone"></i> Phone Number
+                                </label>
+                                <input type="tel" id="profilePhone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileAddress">
+                                <i class="fas fa-home"></i> Residential Address
+                            </label>
+                            <textarea id="profileAddress" required rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Update Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="/static/script-integrated.js"></script>
+    <script>
+        // Initialize applicant dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApplicantDashboard();
+        });
+    </script>
+</body>
+</html>
